@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمایشگاه مجازی علوم پایه نهم | بررسی چکش‌خواری مواد مختلف</title>
+    
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tone.js for realistic Web Audio sound effects without external URLs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Tailwind Config for Custom Fonts & Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        science: {
+                            teal: '#0d9488',
+                            cyan: '#06b6d4',
+                            amber: '#f59e0b',
+                            orange: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Hammer Swing Animation */
+        @keyframes hammerSwing {
+            0% { transform: rotate(0deg); }
+            30% { transform: rotate(42deg); }
+            55% { transform: rotate(-28deg); }
+            72% { transform: rotate(-16deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .hammer-animate {
+            transform-origin: 85% 85%;
+            animation: hammerSwing 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Shockwave & Spark Effects */
+        @keyframes shockwave {
+            0% { transform: scale(0.3); opacity: 0.9; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+
+        .shockwave-ring {
+            animation: shockwave 0.5s ease-out forwards;
+        }
+
+        /* Anvil Shake */
+        @keyframes anvilShake {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(5px); }
+            50% { transform: translateY(-2px); }
+            75% { transform: translateY(2px); }
+        }
+
+        .anvil-shake {
+            animation: anvilShake 0.3s ease-in-out;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .shadow-lg, .shadow-xl, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #cbd5e1 !important;
+            }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem !important;
+            }
+            input {
+                border: none !important;
+                border-bottom: 1px dashed #64748b !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-100 selection:text-navy-900">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-teal-600 flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-base sm:text-lg tracking-tight block leading-none">آزمایشگاه را به خانه ببریم</span>
+                    <span class="text-xs text-cyan-300 font-medium">علوم تجربی پایه نهم • فصل فلزات و نافلزات</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#lab-simulator" class="hover:text-cyan-400 transition">شبیه‌ساز چکش‌خواری</a>
+                <a href="#scientific-intro" class="hover:text-cyan-400 transition">مبانی علمی</a>
+                <a href="#observation-table" class="hover:text-cyan-400 transition">جدول مشاهدات</a>
+                <a href="#conclusion-quiz" class="hover:text-cyan-400 transition">نتیجه‌گیری و آزمونک</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 transition flex items-center gap-1.5 text-xs font-semibold" title="قطع/وصل صدای آزمایشگاه">
+                    <span id="soundIcon">🔊</span>
+                    <span class="hidden sm:inline" id="soundLabel">صدا روشن</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>چاپ گزارش کامل</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- 1. Header & Student Report Card -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-teal-900 px-6 py-6 sm:px-8 sm:py-7 text-white relative overflow-hidden">
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-cyan-500/10 blur-2xl"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-cyan-300 text-xs font-semibold mb-3">
+                            <span>🔬 گزارش کار تعاملی و ارائه کلاسی</span>
+                            <span>•</span>
+                            <span>پایه نهم متوسطه اول</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
+                            بررسی چکش‌خواری مواد مختلف (فلزات و جامدات غیرفلزی)
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-2xl">
+                            هدف آزمایش: مقایسه رفتار مکانیکی مواد فلزی و غیرفلزی در برابر ضربه و بررسی علت آن در مقیاس اتمی
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-2.5 text-center">
+                            <span class="text-xs text-cyan-200 block">پیشرفت آزمایش</span>
+                            <span id="progressBadge" class="text-lg font-extrabold text-amber-300">۰ از ۶ ماده</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Info Form -->
+            <div class="p-6 sm:px-8 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                <div>
+                    <label for="studentName" class="block text-xs font-bold text-slate-600 mb-1.5">نام و نام خانوادگی دانش‌آموز:</label>
+                    <input type="text" id="studentName" placeholder="مثلاً: علی محمدی" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition">
+                </div>
+                <div>
+                    <label for="studentClass" class="block text-xs font-bold text-slate-600 mb-1.5">کلاس / پایه:</label>
+                    <input type="text" id="studentClass" placeholder="مثلاً: نهم - شهید باهنر" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition">
+                </div>
+                <div>
+                    <label for="submissionDate" class="block text-xs font-bold text-slate-600 mb-1.5">تاریخ انجام آزمایش:</label>
+                    <input type="text" id="submissionDate" value="جمعه ۲۷ آذر" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition">
+                </div>
+                <div class="flex gap-2 no-print">
+                    <button onclick="saveStudentInfo()" class="w-full py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
+                        <span>💾 ذخیره مشخصات</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive Hammer Lab Simulator -->
+        <section id="lab-simulator" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">بخش عملی و شبیه‌سازی</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-2">آزمایشگاه تعاملی چکش‌خواری (مقیاس ماکروسکوپی و اتمی)</h2>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <button onclick="resetCurrentMaterial()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                        🔄 بازنشانی نمونه فعلی
+                    </button>
+                    <button onclick="testAllMaterialsDemo()" class="px-3.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-xs sm:text-sm font-bold transition">
+                        ⚡ تکمیل خودکار همه
+                    </button>
+                </div>
+            </div>
+
+            <!-- Material Selector Tabs -->
+            <div class="mt-6 no-print">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Metals Group -->
+                    <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold text-navy-800 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                                گروه اول: قطعات فلزی (۳ نمونه)
+                            </span>
+                            <span class="text-[11px] text-blue-700 font-medium">دارای پیوند فلزی</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="metalButtons">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Non-metals Group -->
+                    <div class="bg-amber-50/60 border border-amber-100 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                                گروه دوم: جامدات غیرفلزی (۳ نمونه)
+                            </span>
+                            <span class="text-[11px] text-amber-800 font-medium">ساختار کووالانسی / مولکولی</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="nonMetalButtons">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual View: Macroscopic Workbench + Microscopic Atomic Canvas -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Left/Main Stage: Macroscopic Hammer & Anvil (7 cols) -->
+                <div class="lg:col-span-7 bg-gradient-to-b from-slate-100 to-slate-200/80 rounded-2xl border border-slate-200 p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between z-10">
+                        <div>
+                            <span id="activeCategoryBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white">فلز</span>
+                            <h3 id="activeMaterialTitle" class="text-lg sm:text-xl font-extrabold text-navy-900 mt-1">میخ آهنی</h3>
+                        </div>
+                        <div class="text-left bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                            <span class="text-[11px] text-slate-500 block">تعداد ضربات وارده</span>
+                            <span id="strikeCounter" class="text-base font-black text-navy-800">۰ / ۳ ضربه</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Visual Stage -->
+                    <div id="workbenchStage" onclick="strikeMaterial()" title="برای ضربه زدن کلیک کنید" class="relative h-64 sm:h-72 my-3 rounded-2xl bg-white/70 border border-slate-300/70 flex items-center justify-center cursor-pointer select-none overflow-hidden group">
+                        
+                        <!-- Background Grid Pattern -->
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#64748b 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+                        <!-- Impact Shockwave Ring -->
+                        <div id="shockwave" class="hidden absolute w-24 h-24 rounded-full border-4 border-amber-500 pointer-events-none z-20"></div>
+
+                        <!-- Hammer SVG -->
+                        <div id="hammerElement" class="absolute top-4 right-1/4 sm:right-1/3 z-30 pointer-events-none transition-transform">
+                            <svg width="130" height="130" viewBox="0 0 140 140" fill="none">
+                                <!-- Wooden Handle -->
+                                <rect x="75" y="45" width="14" height="82" rx="6" transform="rotate(-35 75 45)" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                                <rect x="88" y="65" width="14" height="45" rx="4" transform="rotate(-35 88 65)" fill="#92400e"/>
+                                <!-- Steel Head -->
+                                <path d="M40 36 L86 14 L96 34 L50 56 Z" fill="#334155" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                                <!-- Striking Face -->
+                                <rect x="33" y="37" width="14" height="24" rx="3" transform="rotate(-26 33 37)" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
+                                <!-- Claw Back -->
+                                <path d="M86 14 Q102 8 108 18 L96 34 Z" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+
+                        <!-- Dynamic Specimen SVG Container -->
+                        <div id="specimenContainer" class="relative z-20 flex items-center justify-center mt-10 transition-all duration-300">
+                            <!-- Rendered dynamically by JS -->
+                        </div>
+
+                        <!-- Steel Anvil Base -->
+                        <div id="anvilBase" class="absolute bottom-2 w-64 sm:w-80 flex flex-col items-center z-10">
+                            <div class="w-full h-7 bg-gradient-to-r from-slate-700 via-slate-600 to-slate-800 rounded-t-xl border-t-2 border-slate-400 shadow-md"></div>
+                            <div class="w-40 h-6 bg-slate-800"></div>
+                            <div class="w-56 h-4 bg-slate-900 rounded-t-lg"></div>
+                        </div>
+
+                        <!-- Tap Hint -->
+                        <span class="absolute bottom-2 right-3 text-[11px] font-medium text-slate-500 bg-white/80 px-2 py-0.5 rounded-md">
+                            💡 روی سندان یا دکمه ضربه کلیک کنید
+                        </span>
+                    </div>
+
+                    <!-- Action Button & Live Feedback -->
+                    <div class="space-y-3 z-10">
+                        <button id="strikeBtn" onclick="strikeMaterial()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2.5 no-print">
+                            <span class="text-xl">🔨</span>
+                            <span>وارد کردن ضربه با چکش</span>
+                        </button>
+
+                        <div id="observationAlert" class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 leading-relaxed shadow-sm">
+                            <span class="font-bold text-navy-800">وضعیت مشاهده:</span>
+                            <span id="observationText">هنوز ضربه‌ای به این نمونه وارد نشده است. روی دکمه «وارد کردن ضربه با چکش» کلیک کنید.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Stage: Microscopic Atomic View Canvas (5 cols) -->
+                <div class="lg:col-span-5 bg-navy-950 text-white rounded-2xl border border-slate-800 p-4 sm:p-6 flex flex-col justify-between shadow-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                🔬 نمای میکروسکوپی (درون ماده)
+                            </span>
+                            <span id="atomicModelTag" class="text-xs font-semibold text-slate-400">شبکه فلزی + دریای الکترون</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-2">در سطح اتمی چه اتفاقی می‌افتد؟</h3>
+                    </div>
+
+                    <!-- Responsive HTML5 Canvas for Atomic Simulation -->
+                    <div class="relative w-full h-56 sm:h-64 my-3 rounded-xl bg-navy-900 border border-slate-700/80 overflow-hidden">
+                        <canvas id="atomicCanvas" class="w-full h-full block"></canvas>
+                        
+                        <!-- Legend Overlay -->
+                        <div id="atomicLegend" class="absolute bottom-2 right-2 left-2 flex flex-wrap items-center justify-center gap-3 bg-navy-950/85 backdrop-blur-sm px-2.5 py-1.5 rounded-lg text-[11px] border border-slate-800">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <p id="atomicExplanation">
+                            در فلزات، یون‌های مثبت در لایه‌های منظم قرار دارند و <strong class="text-cyan-400">الکترون‌های آزاد</strong> بین آن‌ها حرکت می‌کنند. هنگام ضربه، لایه‌ها بدون گسستن پیوند روی هم می‌لغزند.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Scientific Introduction Section -->
+        <section id="scientific-intro" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-extrabold text-navy-800 bg-blue-50 px-3 py-1 rounded-full">بخش نظری گزارش کار</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-2">مقدمه و مبانی علمی آزمایش</h2>
+                <p class="text-sm text-slate-600 mt-1">بررسی ساختار اتمی، نوع پیوند و ارتباط آن با خاصیت چکش‌خواری در مواد پیرامون</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="rounded-2xl border border-blue-100 bg-gradient-to-b from-blue-50/70 to-white p-5">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-lg mb-3.5 shadow-sm">
+                        ⚛️
+                    </div>
+                    <h3 class="font-extrabold text-base text-navy-900 mb-2">آرایش اتم‌ها در فلزات (پیوند فلزی)</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed text-justify">
+                        در مواد فلزی (مانند آهن، مس و آلومینیوم)، اتم‌ها در یک شبکه بلوری منظم و لایه‌لایه کنار هم چیده شده‌اند. الکترون‌های لایه ظرفیت این اتم‌ها به‌راحتی جدا شده و به‌صورت <strong>«دریای الکترون‌های آزاد»</strong> در کل شبکه حرکت می‌کنند. این پیوند غیرجهت‌دار باعث استحکام و در عین حال انعطاف‌پذیری شبکه می‌شود.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="rounded-2xl border border-amber-100 bg-gradient-to-b from-amber-50/70 to-white p-5">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-lg mb-3.5 shadow-sm">
+                        💎
+                    </div>
+                    <h3 class="font-extrabold text-base text-navy-900 mb-2">آرایش ذرات در جامدات غیرفلزی</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed text-justify">
+                        جامدات غیرفلزی ساختار متفاوتی دارند؛ برخی از مولکول‌های مجزا با نیروهای بین‌مولکولی ضعیف تشکیل شده‌اند (مثل پلاستیک‌ها) و برخی دارای شبکه‌های کووالانسی جهت‌دار یا ساختارهای ناهمگن و ترد هستند (مثل زغال و سنگ). در این مواد، الکترون‌ها آزادانه بین همه اتم‌ها جابه‌جا نمی‌شوند.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="rounded-2xl border border-teal-100 bg-gradient-to-b from-teal-50/70 to-white p-5">
+                    <div class="w-11 h-11 rounded-xl bg-teal-600 text-white flex items-center justify-center font-black text-lg mb-3.5 shadow-sm">
+                        🛡️
+                    </div>
+                    <h3 class="font-extrabold text-base text-navy-900 mb-2">چکش‌خواری (Malleability) چیست؟</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed text-justify">
+                        به توانایی یک ماده جامد برای تغییر شکل دادن، پهن شدن یا تبدیل شدن به ورقه‌های نازک در اثر وارد شدن ضربه یا فشار بدون آنکه بشکند یا خرد شود، <strong>چکش‌خواری</strong> می‌گویند. چکش‌خواری و مفتول‌شدن از ویژگی‌های بارز و مهم فلزات است.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Auto-Updating Observation Table -->
+        <section id="observation-table" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <span class="text-xs font-extrabold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">ثبت داده‌های آزمایش</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-2">جدول ثبت مشاهدات آزمایش</h2>
+                    <p class="text-sm text-slate-600 mt-1">با ضربه زدن به هر ماده در شبیه‌ساز بالا، ردیف مربوط به آن به‌صورت خودکار در جدول زیر تکمیل می‌شود.</p>
+                </div>
+                <span id="tableStatusBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+                    ⏳ در انتظار تکمیل نمونه‌ها...
+                </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-navy-900 text-white">
+                            <th class="py-3.5 px-4 font-bold">ردیف</th>
+                            <th class="py-3.5 px-4 font-bold">نام ماده</th>
+                            <th class="py-3.5 px-4 font-bold">نوع ماده</th>
+                            <th class="py-3.5 px-4 font-bold">مشاهده پس از وارد کردن ضربه با چکش</th>
+                            <th class="py-3.5 px-4 font-bold text-center">چکش‌خوار است؟</th>
+                        </tr>
+                    </thead>
+                    <tbody id="observationsTableBody" class="divide-y divide-slate-200 bg-white">
+                        <!-- Dynamically rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. Conclusion, Discussion & 3-Question Classroom Quiz -->
+        <section id="conclusion-quiz" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Scientific Conclusion & Answer to Teacher's Question (6 cols) -->
+            <div class="lg:col-span-6 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold text-orange-700 bg-orange-50 px-3 py-1 rounded-full">پاسخ به سؤال اصلی بحث</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-2 mb-4">نتیجه‌گیری و بحث علمی</h2>
+                    
+                    <div class="p-4 rounded-2xl bg-navy-900 text-white mb-5">
+                        <p class="text-xs text-cyan-300 font-bold mb-1">❓ سؤال گزارش کار:</p>
+                        <p class="text-sm sm:text-base font-bold">
+                            علت تفاوت مشاهده‌شده در فلزات و غیرفلزات در واکنش به ضربه چیست؟
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm text-slate-700 leading-relaxed text-justify">
+                        <p>
+                            <strong class="text-navy-900">۱. علت رفتار فلزات (چکش‌خواری):</strong> در فلزات، کاتیون‌های فلزی در لایه‌های منظم قرار دارند و <strong>دریای الکترون‌های آزاد</strong> مانند یک چسب انعطاف‌پذیر میان آن‌ها عمل می‌کند. هنگام ضربه، لایه‌های اتمی بدون گسستن پیوند روی یکدیگر می‌لغزند و جابه‌جا می‌شوند؛ در نتیجه فلز به‌جای شکستن، پهن یا خم می‌شود.
+                        </p>
+                        <p>
+                            <strong class="text-navy-900">۲. علت رفتار غیرفلزات (شکنندگی):</strong> در جامدات غیرفلزیِ ترد (مانند سنگ و زغال)، پیوندها جهت‌دار یا شبکه فاقد الکترون‌های آزادِ متحرک است. با وارد شدن ضربه، لایه‌ها نمی‌توانند به‌آرامی روی هم بلغزند؛ بنابراین پیوندها در محل ضربه می‌شکنند و ماده خرد می‌شود.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-950 font-medium">
+                            ✅ <strong>خلاصه نهایی:</strong> فلزات به دلیل داشتن پیوند فلزی و لغزش آسان لایه‌های اتمی چکش‌خوارند، اما جامدات غیرفلزی فاقد این ساختار بوده و اغلب شکننده‌اند.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 3-Question Classroom Quiz (6 cols) -->
+            <div class="lg:col-span-6 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between no-print">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full">ارزشیابی کلاسی</span>
+                        <span id="quizScoreBadge" class="text-xs font-extrabold text-navy-800 bg-slate-100 px-3 py-1 rounded-full">امتیاز: ۰ از ۳</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mb-4">آزمونک کوتاه علوم نهم (۳ سؤال)</h2>
+
+                    <div id="quizContainer" class="space-y-4">
+                        <!-- Quiz questions injected via JS -->
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <p id="quizFeedbackMsg" class="text-xs sm:text-sm font-semibold text-slate-600">
+                        گزینه درست هر سؤال را انتخاب کنید.
+                    </p>
+                    <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                        شروع مجدد آزمونک
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-200/80 mt-8">
+        آزمایشگاه مجازی علوم تجربی پایه نهم • طراحی‌شده برای ارائه کلاسی و ثبت گزارش کار آزمایش «بررسی چکش‌خواری مواد مختلف»
+    </footer>
+
+    <!-- Toast Notification Box (No alert() used) -->
+    <div id="toastBox" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+            <span id="toastIcon">✅</span>
+            <span id="toastMessage">پیام سیستم</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATA DEFINITIONS & STATE MANAGEMENT
+        // ==========================================
+        const MATERIALS = [
+            {
+                id: 'nail',
+                name: 'میخ آهنی',
+                type: 'فلز',
+                isMetal: true,
+                malleableText: 'بله (چکش‌خوار)',
+                shortIcon: '🔩',
+                maxStrikes: 3,
+                strikes: 0,
+                tested: false,
+                observationStages: [
+                    'هنوز ضربه‌ای به میخ آهنی وارد نشده است.',
+                    'ضربه اول: بدنه میخ بدون شکستن کمی خم شد و در محل ضربه فرورفتگی ایجاد شد.',
+                    'ضربه دوم: میخ بیشتر خم شد و بخش میانی آن پهن‌تر گشت بدون اینکه ترک بردارد.',
+                    'ضربه سوم (تکمیل): میخ آهنی کاملاً خمیده و پهن شد و یکپارچگی خود را حفظ کرد (چکش‌خوار است).'
+                ],
+                finalObservation: 'بدون شکستن یا خرد شدن، خم شد و در محل ضربه پهن‌تر گردید.'
+            },
+            {
+                id: 'spoon',
+                name: 'قاشق فلزی',
+                type: 'فلز',
+                isMetal: true,
+                malleableText: 'بله (چکش‌خوار)',
+                shortIcon: '🥄',
+                maxStrikes: 3,
+                strikes: 0,
+                tested: false,
+                observationStages: [
+                    'هنوز ضربه‌ای به قاشق فلزی وارد نشده است.',
+                    'ضربه اول: گودی قاشق در اثر ضربه شروع به صاف شدن و تغییر شکل داد.',
+                    'ضربه دوم: سطح قاشق پهن‌تر شد و دسته آن کمی خم شد بدون ایجاد ترک.',
+                    'ضربه سوم (تکمیل): قاشق فلزی کاملاً پهن و تغییر شکل یافت اما نشکست (چکش‌خوار است).'
+                ],
+                finalObservation: 'گودی قاشق صاف و پهن شد و بدون خرد شدن تغییر شکل داد.'
+            },
+            {
+                id: 'wire',
+                name: 'سیم مسی',
+                type: 'فلز',
+                isMetal: true,
+                malleableText: 'بله (بسیار چکش‌خوار)',
+                shortIcon: '〰️',
+                maxStrikes: 3,
+                strikes: 0,
+                tested: false,
+                observationStages: [
+                    'هنوز ضربه‌ای به سیم مسی وارد نشده است.',
+                    'ضربه اول: سیم مسی به نرمی خم شد و سطح مقطع آن کمی پهن گردید.',
+                    'ضربه دوم: سیم مسی مانند نوار باریک و پهن تغییر شکل داد.',
+                    'ضربه سوم (تکمیل): سیم مسی کاملاً پهن و ورقه‌ای شد بدون کوچک‌ترین شکستگی (بسیار چکش‌خوار).'
+                ],
+                finalObservation: 'به نرمی خم شد و به شکل نوار پهن و نازک درآمد بدون آنکه بشکند.'
+            },
+            {
+                id: 'stone',
+                name: 'سنگ',
+                type: 'جامد غیرفلزی',
+                isMetal: false,
+                malleableText: 'خیر (شکننده و ترد)',
+                shortIcon: '🪨',
+                maxStrikes: 3,
+                strikes: 0,
+                tested: false,
+                observationStages: [
+                    'هنوز ضربه‌ای به قطعه سنگ وارد نشده است.',
+                    'ضربه اول: ترک‌های عمیق روی سطح سنگ ظاهر شد و لبه‌های آن لب‌پر گشت.',
+                    'ضربه دوم: سنگ به چند تکه بزرگ‌تر و خرده‌سنگ شکست.',
+                    'ضربه سوم (تکمیل): قطعه سنگ کاملاً خرد شد و به قطعات کوچک‌تر تبدیل گشت (چکش‌خوار نیست).'
+                ],
+                finalObservation: 'در اثر ضربه ترک برداشت، شکست و به قطعات کوچک‌تر خرد شد.'
+            },
+            {
+                id: 'coal',
+                name: 'زغال',
+                type: 'جامد غیرفلزی',
+                isMetal: false,
+                malleableText: 'خیر (بسیار ترد و شکننده)',
+                shortIcon: '⬛',
+                maxStrikes: 3,
+                strikes: 0,
+                tested: false,
+                observationStages: [
+                    'هنوز ضربه‌ای به قطعه زغال وارد نشده است.',
+                    'ضربه اول: زغال بلافاصله ترک خورد و گرد سیاه‌رنگ از آن جدا شد.',
+                    'ضربه دوم: زغال به سرعت متلاشی شد و به تکه‌های ریز شکست.',
+                    'ضربه سوم (تکمیل): قطعه زغال کاملاً پودر و خرد شد (فاقد خاصیت چکش‌خواری).'
+                ],
+                finalObservation: 'به‌سرعت ترک خورد، متلاشی شد و به تکه‌های ریز و پودر تبدیل گشت.'
+            },
+            {
+                id: 'plastic',
+                name: 'پلاستیک سخت',
+                type: 'جامد غیرفلزی',
+                isMetal: false,
+                malleableText: 'خیر (فاقد چکش‌خواری فلزی)',
+                shortIcon: '🧱',
+                maxStrikes: 3,
+                strikes: 0,
+                tested: false,
+                observationStages: [
+                    'هنوز ضربه‌ای به قطعه پلاستیک سخت وارد نشده است.',
+                    'ضربه اول: تغییر شکل دائمی رخ نداد و اثر سفیدی (تنش) در محل ضربه ایجاد شد.',
+                    'ضربه دوم: پلاستیک سخت ترک برداشت و از وسط شکافته شد.',
+                    'ضربه سوم (تکمیل): پلاستیک شکست و مانند فلزات به ورقه نازک تبدیل نشد (چکش‌خوار نیست).'
+                ],
+                finalObservation: 'پهن و ورقه‌ای نشد؛ در اثر ضربات متوالی ترک برداشت و شکست.'
+            }
+        ];
+
+        const QUIZ_QUESTIONS = [
+            {
+                q: '۱. علت اصلی چکش‌خوار بودن فلزات چیست؟',
+                options: [
+                    'داشتن مولکول‌های بسیار بزرگ و سنگین',
+                    'لغزش لایه‌های اتمی روی هم در میان دریای الکترون‌های آزاد بدون گسستن پیوند',
+                    'نبودن هیچ‌گونه نیروی جاذبه بین اتم‌های فلز'
+                ],
+                correct: 1,
+                selected: null
+            },
+            {
+                q: '۲. کدام گروه از مواد زیر هنگام ضربه دیدن با چکش خرد می‌شوند؟',
+                options: [
+                    'سنگ و زغال (جامدات غیرفلزی ترد)',
+                    'سیم مسی و ورق آلومینیوم',
+                    'میخ آهنی و قاشق فلزی'
+                ],
+                correct: 0,
+                selected: null
+            },
+            {
+                q: '۳. اگر به یک قطعه فلز ضربه بزنیم، چه تغییری در آرایش اتم‌های آن رخ می‌دهد؟',
+                options: [
+                    'اتم‌ها از هم جدا شده و به گاز تبدیل می‌شوند',
+                    'لایه‌های اتم‌ها روی هم می‌لغزند و شکل ظاهری فلز پهن یا خم می‌شود',
+                    'اتم‌های فلز به اتم‌های غیرفلز تبدیل می‌شوند'
+                ],
+                correct: 1,
+                selected: null
+            }
+        ];
+
+        let currentMaterialId = 'nail';
+        let soundEnabled = true;
+        let isAnimating = false;
+
+        // Atomic Simulation State
+        let atomicImpactForce = 0; // 0 to 1, decays over time
+        let atomicShiftAmount = 0; // Cumulative shift for metals or fracture for non-metals
+
+        // ==========================================
+        // 2. SOUND EFFECTS (TONE.JS)
+        // ==========================================
+        let metalSynth = null;
+        let brittleNoise = null;
+
+        function initAudio() {
+            if (typeof Tone === 'undefined') return;
+            if (!metalSynth) {
+                metalSynth = new Tone.MetalSynth({
+                    frequency: 280,
+                    envelope: { attack: 0.001, decay: 0.45, release: 0.2 },
+                    harmonicity: 5.1,
+                    modulationIndex: 32,
+                    resonance: 4000,
+                    octaves: 1.5
+                }).toDestination();
+                metalSynth.volume.value = -8;
+            }
+            if (!brittleNoise) {
+                brittleNoise = new Tone.NoiseSynth({
+                    noise: { type: 'brown' },
+                    envelope: { attack: 0.005, decay: 0.18, sustain: 0 }
+                }).toDestination();
+                brittleNoise.volume.value = -4;
+            }
+        }
+
+        async function playStrikeSound(isMetal) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                initAudio();
+                if (isMetal && metalSynth) {
+                    metalSynth.triggerAttackRelease('C4', '8n');
+                } else if (!isMetal && brittleNoise) {
+                    brittleNoise.triggerAttackRelease('16n');
+                }
+            } catch (e) {
+                // Ignore audio context restrictions if blocked
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundLabel').textContent = soundEnabled ? 'صدا روشن' : 'صدا خاموش';
+            showToast(soundEnabled ? 'صدای آزمایشگاه فعال شد' : 'صدای آزمایشگاه قطع شد', soundEnabled ? '🔊' : '🔇');
+        }
+
+        // ==========================================
+        // 3. UI RENDERING & INTERACTIONS
+        // ==========================================
+        function showToast(msg, icon = '✅') {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function saveStudentInfo() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            if (!name) {
+                showToast('لطفاً نام و نام خانوادگی خود را وارد کنید.', '⚠️');
+                document.getElementById('studentName').focus();
+                return;
+            }
+            localStorage.setItem('lab9_studentName', name);
+            localStorage.setItem('lab9_studentClass', cls);
+            showToast(`مشخصات ${name} ذخیره شد و در چاپ نمایش داده می‌شود.`, '💾');
+        }
+
+        function loadStudentInfo() {
+            const savedName = localStorage.getItem('lab9_studentName');
+            const savedClass = localStorage.getItem('lab9_studentClass');
+            if (savedName) document.getElementById('studentName').value = savedName;
+            if (savedClass) document.getElementById('studentClass').value = savedClass;
+        }
+
+        function renderMaterialButtons() {
+            const metalContainer = document.getElementById('metalButtons');
+            const nonMetalContainer = document.getElementById('nonMetalButtons');
+            metalContainer.innerHTML = '';
+            nonMetalContainer.innerHTML = '';
+
+            MATERIALS.forEach(mat => {
+                const isSelected = mat.id === currentMaterialId;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectMaterial(mat.id);
+                
+                let baseClasses = 'relative p-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex flex-col items-center justify-center gap-1 border ';
+                if (isSelected) {
+                    baseClasses += mat.isMetal
+                        ? 'bg-navy-800 text-white border-navy-900 shadow-md scale-[1.02]'
+                        : 'bg-amber-600 text-white border-amber-700 shadow-md scale-[1.02]';
+                } else {
+                    baseClasses += 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50';
+                }
+                btn.className = baseClasses;
+
+                const checkBadge = mat.tested
+                    ? `<span class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-teal-500 text-white text-[10px] flex items-center justify-center shadow">✓</span>`
+                    : '';
+
+                btn.innerHTML = `
+                    ${checkBadge}
+                    <span class="text-lg sm:text-xl">${mat.shortIcon}</span>
+                    <span class="truncate max-w-full">${mat.name}</span>
+                `;
+
+                if (mat.isMetal) {
+                    metalContainer.appendChild(btn);
+                } else {
+                    nonMetalContainer.appendChild(btn);
+                }
+            });
+        }
+
+        function getSpecimenSVG(mat) {
+            const s = mat.strikes; // 0, 1, 2, 3
+
+            if (mat.id === 'nail') {
+                // Iron nail bends and flattens progressively
+                if (s === 0) {
+                    return `<svg width="220" height="70" viewBox="0 0 220 70">
+                        <rect x="25" y="20" width="12" height="30" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M37 29 L175 29 L198 35 L175 41 L37 41 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                    </svg>`;
+                } else if (s === 1) {
+                    return `<svg width="220" height="75" viewBox="0 0 220 75">
+                        <rect x="25" y="18" width="12" height="30" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M37 27 Q110 38 175 24 L198 29 L175 36 Q110 52 37 39 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                    </svg>`;
+                } else if (s === 2) {
+                    return `<svg width="220" height="80" viewBox="0 0 220 80">
+                        <rect x="25" y="14" width="12" height="30" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M37 23 Q110 48 175 18 L198 22 L175 30 Q110 64 37 35 Z" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+                    </svg>`;
+                } else {
+                    return `<svg width="220" height="85" viewBox="0 0 220 85">
+                        <rect x="26" y="10" width="12" height="30" rx="3" transform="rotate(-12 26 10)" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M36 18 Q110 62 176 12 L198 15 L176 26 Q110 78 36 32 Z" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+                        <ellipse cx="110" cy="54" rx="22" ry="7" fill="#cbd5e1" opacity="0.6"/>
+                    </svg>`;
+                }
+            }
+
+            if (mat.id === 'spoon') {
+                // Metal spoon flattens out
+                const bowlScaleY = Math.max(0.28, 1 - s * 0.25);
+                const bendAngle = s * 6;
+                return `<svg width="230" height="80" viewBox="0 0 230 80">
+                    <g transform="rotate(${-bendAngle} 115 45)">
+                        <rect x="20" y="36" width="115" height="9" rx="4.5" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                        <ellipse cx="165" cy="40" rx="${36 + s * 4}" ry="${18 * bowlScaleY}" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                    </g>
+                </svg>`;
+            }
+
+            if (mat.id === 'wire') {
+                // Copper wire widens into a flat ribbon
+                const thickness = 8 + s * 5;
+                return `<svg width="220" height="75" viewBox="0 0 220 75">
+                    <path d="M25 42 Q75 ${25 + s * 6} 115 ${40 + s * 3} T200 ${35 - s * 4}" fill="none" stroke="#b45309" stroke-width="${thickness + 3}" stroke-linecap="round"/>
+                    <path d="M25 42 Q75 ${25 + s * 6} 115 ${40 + s * 3} T200 ${35 - s * 4}" fill="none" stroke="#f59e0b" stroke-width="${thickness}" stroke-linecap="round"/>
+                </svg>`;
+            }
+
+            if (mat.id === 'stone') {
+                // Stone cracks and shatters into pieces
+                if (s === 0) {
+                    return `<svg width="160" height="80" viewBox="0 0 160 80">
+                        <polygon points="35,62 25,35 55,15 110,18 138,40 125,65" fill="#78716c" stroke="#292524" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>`;
+                } else if (s === 1) {
+                    return `<svg width="160" height="80" viewBox="0 0 160 80">
+                        <polygon points="35,62 25,35 55,15 110,18 138,40 125,65" fill="#78716c" stroke="#292524" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polyline points="78,16 72,38 85,50 76,64" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+                        <polyline points="72,38 50,45" fill="none" stroke="#1c1917" stroke-width="2"/>
+                    </svg>`;
+                } else if (s === 2) {
+                    return `<svg width="190" height="80" viewBox="0 0 190 80">
+                        <polygon points="25,64 18,38 48,18 75,20 70,64" fill="#78716c" stroke="#292524" stroke-width="2"/>
+                        <polygon points="95,22 135,20 155,42 142,65 92,65" fill="#57534e" stroke="#292524" stroke-width="2"/>
+                        <polygon points="76,52 88,48 86,66 74,66" fill="#a8a29e" stroke="#292524" stroke-width="1.5"/>
+                    </svg>`;
+                } else {
+                    return `<svg width="220" height="80" viewBox="0 0 220 80">
+                        <polygon points="15,66 12,48 34,38 45,66" fill="#78716c" stroke="#292524" stroke-width="2"/>
+                        <polygon points="55,66 52,44 76,40 82,66" fill="#57534e" stroke="#292524" stroke-width="2"/>
+                        <polygon points="95,66 98,50 118,48 122,66" fill="#a8a29e" stroke="#292524" stroke-width="2"/>
+                        <polygon points="135,66 132,42 162,36 168,66" fill="#78716c" stroke="#292524" stroke-width="2"/>
+                        <polygon points="178,66 182,52 204,48 206,66" fill="#57534e" stroke="#292524" stroke-width="2"/>
+                    </svg>`;
+                }
+            }
+
+            if (mat.id === 'coal') {
+                // Coal shatters into black fragments & dust
+                if (s === 0) {
+                    return `<svg width="150" height="80" viewBox="0 0 150 80">
+                        <polygon points="30,65 24,32 52,16 105,18 126,38 118,65" fill="#1e293b" stroke="#020617" stroke-width="2.5"/>
+                        <polyline points="48,26 75,32 95,25" fill="none" stroke="#475569" stroke-width="1.5"/>
+                    </svg>`;
+                } else if (s === 1) {
+                    return `<svg width="160" height="80" viewBox="0 0 160 80">
+                        <polygon points="30,65 24,32 52,16 105,18 126,38 118,65" fill="#1e293b" stroke="#020617" stroke-width="2.5"/>
+                        <polyline points="75,17 68,42 82,65" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                        <circle cx="20" cy="64" r="3" fill="#0f172a"/>
+                        <circle cx="135" cy="64" r="4" fill="#0f172a"/>
+                    </svg>`;
+                } else {
+                    return `<svg width="220" height="80" viewBox="0 0 220 80">
+                        <polygon points="20,66 16,52 38,48 44,66" fill="#0f172a"/>
+                        <polygon points="58,66 62,54 80,52 84,66" fill="#1e293b"/>
+                        <polygon points="102,66 100,56 118,55 120,66" fill="#0f172a"/>
+                        <polygon points="140,66 144,50 166,48 170,66" fill="#1e293b"/>
+                        <polygon points="184,66 186,56 202,55 205,66" fill="#0f172a"/>
+                        <circle cx="50" cy="65" r="2.5" fill="#334155"/>
+                        <circle cx="92" cy="65" r="3" fill="#334155"/>
+                        <circle cx="130" cy="65" r="2.5" fill="#334155"/>
+                        <circle cx="176" cy="65" r="3" fill="#334155"/>
+                    </svg>`;
+                }
+            }
+
+            if (mat.id === 'plastic') {
+                // Hard plastic shows stress whitening then snaps in two
+                if (s === 0) {
+                    return `<svg width="180" height="70" viewBox="0 0 180 70">
+                        <rect x="20" y="34" width="140" height="22" rx="5" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                    </svg>`;
+                } else if (s === 1) {
+                    return `<svg width="180" height="70" viewBox="0 0 180 70">
+                        <rect x="20" y="34" width="140" height="22" rx="5" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                        <ellipse cx="90" cy="45" rx="14" ry="8" fill="#e0f2fe" opacity="0.75"/>
+                    </svg>`;
+                } else {
+                    return `<svg width="200" height="75" viewBox="0 0 200 75">
+                        <path d="M18 38 L85 42 L80 62 L18 60 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                        <path d="M105 42 L180 36 L180 58 L108 62 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                        <polygon points="88,52 98,50 96,62 86,62" fill="#bae6fd"/>
+                    </svg>`;
+                }
+            }
+            return '';
+        }
+
+        function updateWorkbenchUI() {
+            const mat = MATERIALS.find(m => m.id === currentMaterialId);
+            if (!mat) return;
+
+            const badge = document.getElementById('activeCategoryBadge');
+            badge.textContent = mat.type;
+            badge.className = mat.isMetal
+                ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white'
+                : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white';
+
+            document.getElementById('activeMaterialTitle').textContent = `${mat.shortIcon} ${mat.name}`;
+            document.getElementById('strikeCounter').textContent = `${toPersianDigits(mat.strikes)} / ${toPersianDigits(mat.maxStrikes)} ضربه`;
+            document.getElementById('specimenContainer').innerHTML = getSpecimenSVG(mat);
+            document.getElementById('observationText').textContent = mat.observationStages[mat.strikes];
+
+            // Update Microscopic Panel Text & Legend
+            const modelTag = document.getElementById('atomicModelTag');
+            const explanation = document.getElementById('atomicExplanation');
+            const legend = document.getElementById('atomicLegend');
+
+            if (mat.isMetal) {
+                modelTag.textContent = 'شبکه فلزی + دریای الکترون';
+                explanation.innerHTML = `در <strong class="text-cyan-400">${mat.name}</strong>، یون‌های مثبت در لایه‌های منظم قرار دارند و <strong class="text-amber-300">الکترون‌های آزاد</strong> بین آن‌ها حرکت می‌کنند. با هر ضربه چکش، لایه‌ها بدون گسستن پیوند روی هم می‌لغزند.`;
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1 text-cyan-300"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> یون مثبت فلز</span>
+                    <span class="flex items-center gap-1 text-amber-300"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> الکترون آزاد</span>
+                `;
+            } else {
+                modelTag.textContent = 'شبکه غیرفلزی (بدون دریای الکترون)';
+                explanation.innerHTML = `در <strong class="text-amber-400">${mat.name}</strong>، الکترون‌های آزاد برای لغزش لایه‌ها وجود ندارد. با وارد شدن ضربه، تنش در نقطه برخورد متمرکز شده و پیوندها <strong class="text-rose-400">می‌شکنند و گسسته می‌شوند</strong>.`;
+                legend.innerHTML = `
+                    <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> ذرات غیرفلزی</span>
+                    <span class="flex items-center gap-1 text-rose-300"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span> پیوند شکننده</span>
+                `;
+            }
+
+            atomicShiftAmount = mat.strikes / mat.maxStrikes;
+            renderMaterialButtons();
+            updateObservationsTable();
+        }
+
+        function selectMaterial(id) {
+            currentMaterialId = id;
+            atomicImpactForce = 0;
+            updateWorkbenchUI();
+        }
+
+        function strikeMaterial() {
+            if (isAnimating) return;
+            const mat = MATERIALS.find(m => m.id === currentMaterialId);
+            if (!mat) return;
+
+            isAnimating = true;
+            const hammer = document.getElementById('hammerElement');
+            const shockwave = document.getElementById('shockwave');
+            const anvil = document.getElementById('anvilBase');
+
+            // Reset & Trigger Hammer Animation
+            hammer.classList.remove('hammer-animate');
+            void hammer.offsetWidth; // trigger reflow
+            hammer.classList.add('hammer-animate');
+
+            // At impact moment (~240ms into swing)
+            setTimeout(() => {
+                playStrikeSound(mat.isMetal);
+
+                // Visual shockwave & anvil shake
+                shockwave.classList.remove('hidden', 'shockwave-ring');
+                void shockwave.offsetWidth;
+                shockwave.classList.add('shockwave-ring');
+
+                anvil.classList.remove('anvil-shake');
+                void anvil.offsetWidth;
+                anvil.classList.add('anvil-shake');
+
+                // Increment strike count
+                if (mat.strikes < mat.maxStrikes) {
+                    mat.strikes += 1;
+                }
+                if (mat.strikes >= 1) {
+                    mat.tested = true;
+                }
+
+                // Trigger Atomic Canvas Reaction
+                atomicImpactForce = 1.0;
+                updateWorkbenchUI();
+
+                if (mat.strikes === mat.maxStrikes) {
+                    showToast(`آزمایش روی «${mat.name}» تکمیل شد و در جدول ثبت گردید!`, '🔬');
+                }
+            }, 240);
+
+            setTimeout(() => {
+                shockwave.classList.add('hidden');
+                isAnimating = false;
+            }, 600);
+        }
+
+        function resetCurrentMaterial() {
+            const mat = MATERIALS.find(m => m.id === currentMaterialId);
+            if (!mat) return;
+            mat.strikes = 0;
+            mat.tested = false;
+            atomicImpactForce = 0;
+            updateWorkbenchUI();
+            showToast(`نمونه «${mat.name}» به حالت اولیه بازگشت.`, '🔄');
+        }
+
+        function testAllMaterialsDemo() {
+            MATERIALS.forEach(m => {
+                m.strikes = m.maxStrikes;
+                m.tested = true;
+            });
+            atomicImpactForce = 0.8;
+            updateWorkbenchUI();
+            showToast('تمام ۶ ماده آزمایش شدند و جدول مشاهدات تکمیل گردید!', '⚡');
+        }
+
+        function updateObservationsTable() {
+            const tbody = document.getElementById('observationsTableBody');
+            tbody.innerHTML = '';
+
+            let testedCount = 0;
+            MATERIALS.forEach((mat, index) => {
+                if (mat.tested) testedCount++;
+                const tr = document.createElement('tr');
+                tr.className = mat.tested ? 'bg-white hover:bg-slate-50 transition' : 'bg-slate-50/50 text-slate-400';
+
+                const typeBadge = mat.isMetal
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">فلز</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">غیرفلز</span>';
+
+                const observationCell = mat.tested
+                    ? `<span class="text-slate-800 font-medium">${mat.finalObservation}</span>`
+                    : `<span class="italic text-xs">در انتظار انجام آزمایش در شبیه‌ساز...</span>`;
+
+                const resultCell = mat.tested
+                    ? (mat.isMetal
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-50 text-teal-700 border border-teal-200">✅ ${mat.malleableText}</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">❌ ${mat.malleableText}</span>`)
+                    : `<span class="text-xs">—</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-bold text-slate-600">${toPersianDigits(index + 1)}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-navy-900">${mat.shortIcon} ${mat.name}</td>
+                    <td class="py-3.5 px-4">${typeBadge}</td>
+                    <td class="py-3.5 px-4">${observationCell}</td>
+                    <td class="py-3.5 px-4 text-center">${resultCell}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('progressBadge').textContent = `${toPersianDigits(testedCount)} از ۶ ماده`;
+            const statusBadge = document.getElementById('tableStatusBadge');
+            if (testedCount === MATERIALS.length) {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-100 text-teal-800 text-xs font-extrabold';
+                statusBadge.textContent = '✅ جدول مشاهدات کاملاً تکمیل شد';
+            } else {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold';
+                statusBadge.textContent = `⏳ ${toPersianDigits(testedCount)} از ۶ نمونه ثبت شده است`;
+            }
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE QUIZ LOGIC
+        // ==========================================
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            let score = 0;
+            let answeredCount = 0;
+
+            QUIZ_QUESTIONS.forEach((item, qIndex) => {
+                if (item.selected !== null) {
+                    answeredCount++;
+                    if (item.selected === item.correct) score++;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/60';
+
+                let optionsHtml = '';
+                item.options.forEach((opt, optIndex) => {
+                    let btnStyle = 'bg-white border-slate-200 text-slate-700 hover:border-cyan-500';
+                    let statusIcon = '';
+
+                    if (item.selected !== null) {
+                        if (optIndex === item.correct) {
+                            btnStyle = 'bg-teal-50 border-teal-500 text-teal-900 font-bold';
+                            statusIcon = '✅';
+                        } else if (optIndex === item.selected && item.selected !== item.correct) {
+                            btnStyle = 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
+                            statusIcon = '❌';
+                        } else {
+                            btnStyle = 'bg-white/60 border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button onclick="answerQuiz(${qIndex}, ${optIndex})" class="w-full text-right px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 ${btnStyle}">
+                            <span>${opt}</span>
+                            <span>${statusIcon}</span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <p class="font-bold text-sm text-navy-900 mb-2.5">${item.q}</p>
+                    <div class="space-y-2">${optionsHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('quizScoreBadge').textContent = `امتیاز: ${toPersianDigits(score)} از ۳`;
+            const feedback = document.getElementById('quizFeedbackMsg');
+            if (answeredCount === QUIZ_QUESTIONS.length) {
+                feedback.textContent = score === 3
+                    ? '🎉 فوق‌العاده! به همه سؤالات پاسخ درست دادی و آماده ارائه در کلاس هستی.'
+                    : `خوب بود! امتیاز شما ${toPersianDigits(score)} از ۳ شد.`;
+                feedback.className = 'text-xs sm:text-sm font-extrabold text-teal-700';
+            } else {
+                feedback.textContent = 'گزینه درست هر سؤال را انتخاب کنید.';
+                feedback.className = 'text-xs sm:text-sm font-semibold text-slate-600';
+            }
+        }
+
+        function answerQuiz(qIndex, optIndex) {
+            QUIZ_QUESTIONS[qIndex].selected = optIndex;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            QUIZ_QUESTIONS.forEach(q => q.selected = null);
+            renderQuiz();
+        }
+
+        // ==========================================
+        // 5. MICROSCOPIC ATOMIC CANVAS ANIMATION
+        // ==========================================
+        const canvas = document.getElementById('atomicCanvas');
+        const ctx = canvas.getContext('2d');
+        let freeElectrons = [];
+
+        function initElectrons() {
+            freeElectrons = [];
+            for (let i = 0; i < 38; i++) {
+                freeElectrons.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    vx: (Math.random() - 0.5) * 0.008,
+                    vy: (Math.random() - 0.5) * 0.008
+                });
+            }
+        }
+
+        function resizeAtomicCanvas() {
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtomicScene() {
+            const rect = canvas.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height - 32; // leave space for legend at bottom
+
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            const mat = MATERIALS.find(m => m.id === currentMaterialId) || MATERIALS[0];
+
+            // Decay impact vibration
+            if (atomicImpactForce > 0.005) {
+                atomicImpactForce *= 0.93;
+            } else {
+                atomicImpactForce = 0;
+            }
+
+            // Draw incoming hammer force arrow when struck
+            if (atomicImpactForce > 0.05) {
+                ctx.save();
+                ctx.fillStyle = `rgba(245, 158, 11, ${atomicImpactForce})`;
+                ctx.beginPath();
+                ctx.moveTo(w * 0.5, 28);
+                ctx.lineTo(w * 0.5 - 16, 10);
+                ctx.lineTo(w * 0.5 + 16, 10);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            const rows = 4;
+            const cols = 7;
+            const spacingX = Math.min(44, (w - 60) / cols);
+            const spacingY = Math.min(34, (h - 45) / rows);
+            const startX = (w - (cols - 1) * spacingX) / 2;
+            const startY = 34;
+
+            if (mat.isMetal) {
+                // 1. Draw Free Electron Sea (moving glowing dots)
+                freeElectrons.forEach(e => {
+                    e.x += e.vx;
+                    e.y += e.vy;
+                    if (e.x < 0.08 || e.x > 0.92) e.vx *= -1;
+                    if (e.y < 0.12 || e.y > 0.85) e.vy *= -1;
+
+                    const ex = e.x * w;
+                    const ey = e.y * h;
+
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fill();
+                });
+
+                // 2. Draw Metallic Cation Layers sliding smoothly on impact
+                for (let r = 0; r < rows; r++) {
+                    // Upper layers slide horizontally when struck, without breaking bonds
+                    const layerSlide = (rows - r) * atomicShiftAmount * 14 + Math.sin(Date.now() * 0.04) * atomicImpactForce * 4;
+                    const layerCompressY = atomicShiftAmount * (rows - r) * 2.2;
+
+                    for (let c = 0; c < cols; c++) {
+                        const cx = startX + c * spacingX + layerSlide - (atomicShiftAmount * 18);
+                        const cy = startY + r * spacingY + layerCompressY;
+
+                        // Draw flexible metallic bond lines to neighbors
+                        if (c < cols - 1) {
+                            ctx.beginPath();
+                            ctx.moveTo(cx, cy);
+                            ctx.lineTo(cx + spacingX, cy);
+                            ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+                        }
+
+                        // Cation Sphere
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+                        ctx.fillStyle = '#0284c7';
+                        ctx.fill();
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeStyle = '#7dd3fc';
+                        ctx.stroke();
+
+                        // Plus (+) Symbol
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = 'bold 11px Vazirmatn, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('+', cx, cy + 0.5);
+                    }
+                }
+            } else {
+                // Non-metal Brittle Lattice: rigid bonds snap and separate into two halves
+                const fractureGap = atomicShiftAmount * 36;
+                const tiltAngle = atomicShiftAmount * 0.18;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const isRightHalf = c >= 3;
+                        const dir = isRightHalf ? 1 : -1;
+                        const shake = Math.sin(Date.now() * 0.06 + r) * atomicImpactForce * 5;
+
+                        const cx = startX + c * spacingX + (dir * fractureGap * 0.5) + shake;
+                        const cy = startY + r * spacingY + (isRightHalf ? (c - 3) * tiltAngle * 14 : (3 - c) * tiltAngle * 14);
+
+                        // Rigid covalent bonds (broken across the middle fracture line when struck)
+                        if (c < cols - 1 && !(c === 2 && atomicShiftAmount > 0.25)) {
+                            const nextIsRight = (c + 1) >= 3;
+                            const nextDir = nextIsRight ? 1 : -1;
+                            const nx = startX + (c + 1) * spacingX + (nextDir * fractureGap * 0.5) + shake;
+                            const ny = startY + r * spacingY + (nextIsRight ? (c + 1 - 3) * tiltAngle * 14 : (3 - (c + 1)) * tiltAngle * 14);
+
+                            ctx.beginPath();
+                            ctx.moveTo(cx, cy);
+                            ctx.lineTo(nx, ny);
+                            ctx.strokeStyle = atomicShiftAmount > 0.25 ? 'rgba(244, 63, 94, 0.55)' : 'rgba(251, 191, 36, 0.45)';
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+                        }
+
+                        // Non-metal Atom Node
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+                        ctx.fillStyle = '#d97706';
+                        ctx.fill();
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeStyle = '#fde68a';
+                        ctx.stroke();
+                    }
+                }
+
+                // Draw jagged fracture line in center if struck
+                if (atomicShiftAmount > 0.25) {
+                    ctx.beginPath();
+                    const midX = w / 2;
+                    ctx.moveTo(midX - 4, 24);
+                    ctx.lineTo(midX + 6, 65);
+                    ctx.lineTo(midX - 6, 105);
+                    ctx.lineTo(midX + 5, 145);
+                    ctx.strokeStyle = '#f43f5e';
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([4, 3]);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+            }
+
+            requestAnimationFrame(drawAtomicScene);
+        }
+
+        // Helper: Convert English digits to Persian digits
+        function toPersianDigits(num) {
+            const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return String(num).replace(/\d/g, x => persianDigits[x]);
+        }
+
+        // ==========================================
+        // 6. INITIALIZATION ON WINDOW LOAD
+        // ==========================================
+        window.addEventListener('resize', resizeAtomicCanvas);
+
+        window.onload = function () {
+            loadStudentInfo();
+            initElectrons();
+            resizeAtomicCanvas();
+            updateWorkbenchUI();
+            renderQuiz();
+            drawAtomicScene();
+        };
+    </script>
+</body>
+</html>
